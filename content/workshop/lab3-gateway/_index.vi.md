@@ -16,6 +16,8 @@ Trong bài lab này, bạn sẽ chuyển từ các công cụ được định n
 
 AgentCore Gateway là một proxy tương thích MCP được quản lý, cho phép nhiều agent khám phá, xác thực và gọi các công cụ thông qua một điểm cuối hợp nhất.
 
+![Sơ đồ kiến trúc cho thấy agent gọi công cụ check_warranty qua AgentCore Gateway đến một hàm AWS Lambda](/images/workshop/lab3_architecture_diagram.png)
+
 ### Tại sao sử dụng AgentCore Gateway?
 
 AgentCore Gateway cho phép bạn "MCPify" các tài nguyên hiện có, biến chúng thành các công cụ mà bất kỳ agent nào cũng có thể khám phá và sử dụng thông qua giao thức MCP tiêu chuẩn.

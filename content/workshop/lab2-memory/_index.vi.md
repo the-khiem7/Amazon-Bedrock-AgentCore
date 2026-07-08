@@ -16,6 +16,8 @@ Hãy tưởng tượng: Một khách hàng thân thiết liên hệ với đội
 
 Amazon Bedrock AgentCore Memory giải quyết vấn đề này bằng cách cung cấp dịch vụ quản lý cho phép các tác nhân AI duy trì ngữ cảnh theo thời gian.
 
+![Sơ đồ kiến trúc cho thấy tác nhân truy xuất lịch sử phiên và các tương tác trước đó từ AgentCore Memory](/images/workshop/lab2_architecture_diagram.png)
+
 ### Những gì bạn sẽ xây dựng
 
 Tác nhân của bạn sẽ phát triển từ một nguyên mẫu hay quên thành trợ lý nhận biết khách hàng có khả năng:
@@ -82,6 +84,8 @@ Thêm `requestHeaderAllowlist` vào `agentcore.json`:
 ```json
 "requestHeaderAllowlist": ["X-Amzn-Bedrock-AgentCore-Runtime-Custom-User-Id"]
 ```
+
+![agentcore.json hiển thị cấu hình SharedMemory với các chiến lược SEMANTIC và SUMMARIZATION](/images/workshop/lab2_agentcore_memory_config.png)
 
 ### Bước 4: Triển khai
 

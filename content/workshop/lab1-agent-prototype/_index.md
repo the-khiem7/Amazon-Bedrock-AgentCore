@@ -14,6 +14,8 @@ pre: " <b> 2. </b> "
 
 In this first lab, you'll build a customer support agent from scratch using the AgentCore CLI and the Strands Agents framework. You'll define local tools (return policy lookup, product search), integrate an MCP client for web search (Exa AI), and test everything locally before deploying to AWS.
 
+![Architecture diagram showing the customer support agent invoking two local tools and the Exa MCP server, backed by Amazon Bedrock LLMs](/images/workshop/lab1_architecture_diagram.png)
+
 ### What You'll Learn
 
 - Scaffold a new AgentCore project using the CLI
@@ -36,6 +38,8 @@ Follow the prompts:
 - **Framework:** Choose **Strands Agents**
 - **Runtime:** Python 3.14
 
+![Kiro IDE "Get started" screen with the Open a project button highlighted](/images/workshop/lab1_open_project.png)
+
 This creates the following structure:
 
 ```
@@ -49,6 +53,8 @@ agentcore/
       pyproject.toml   # Python dependencies
 ```
 
+![Kiro IDE with the scaffolded CustomerSupport project open in the file explorer](/images/workshop/lab1_project_opened.png)
+
 ### Step 2: Install Dependencies
 
 ```bash
@@ -59,7 +65,11 @@ cd ../..
 
 ### Step 3: Define Local Tools
 
-Open `app/CustomerSupport/main.py` in Kiro's editor. Replace the content with:
+Open `app/CustomerSupport/main.py` in Kiro's editor.
+
+![main.py opened in Kiro's editor showing the scaffolded agent entrypoint](/images/workshop/lab1_main_py_location.png)
+
+Replace the content with:
 
 ```python
 from strands import Agent, tool
@@ -135,10 +145,16 @@ def get_streamable_http_mcp_client() -> MCPClient:
 agentcore dev
 ```
 
+![Terminal output showing the local dev server started and ready to accept requests](/images/workshop/lab1_dev_logs.png)
+
 This starts an interactive TUI where you can chat with your agent. Try asking:
 - "What's the return policy for electronics?"
 - "Tell me about the Smart Watch"
 - "Search the web for the latest AI news"
+
+![AgentCore agent inspector connected to the local CustomerSupport agent](/images/workshop/lab1_inspector.png)
+
+![AgentCore agent inspector showing a chat response and trace spans for a return policy question](/images/workshop/lab1_inspector_response.png)
 
 Press **Esc** to exit the TUI.
 
@@ -150,12 +166,16 @@ agentcore deploy -y -v
 
 This packages your code, uploads it, provisions infrastructure, and deploys. The first deployment takes ~2 minutes.
 
+![Updated architecture diagram showing the agent now running inside AgentCore Runtime in AWS Cloud](/images/workshop/lab1_updated_architecture_diagram.png)
+
 ### Step 7: Test Your Deployed Agent
 
 ```bash
 SESSION_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
 agentcore invoke "What's the return policy for audio products?" --session-id $SESSION_ID --stream
 ```
+
+![Terminal output of the CLI invoking the deployed agent and streaming back a response](/images/workshop/lab1_cli_invoke.png)
 
 ### Congratulations!
 

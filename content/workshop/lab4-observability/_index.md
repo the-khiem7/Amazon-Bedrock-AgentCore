@@ -14,6 +14,8 @@ pre: " <b> 5. </b> "
 
 In this lab, you'll explore the production capabilities already active in your deployed agent: session continuity, observability (traces, metrics, logs), runtime management, and JWT-based security.
 
+![Full architecture diagram showing AgentCore Identity, Observability, and Cognito securing and monitoring the agent](/images/workshop/lab4_architecture_diagram.png)
+
 ### Step 1: Verify Your Deployment
 
 ```bash

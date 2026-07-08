@@ -14,6 +14,8 @@ pre: " <b> 2. </b> "
 
 Trong lab đầu tiên này, bạn sẽ xây dựng một tác nhân hỗ trợ khách hàng từ đầu bằng CLI AgentCore và framework Strands Agents. Bạn sẽ định nghĩa các công cụ cục bộ (tra cứu chính sách đổi trả, tìm kiếm sản phẩm), tích hợp một MCP client để tìm kiếm web (Exa AI), và kiểm thử mọi thứ cục bộ trước khi triển khai lên AWS.
 
+![Sơ đồ kiến trúc cho thấy tác nhân hỗ trợ khách hàng gọi hai công cụ cục bộ và MCP server Exa, được hỗ trợ bởi Amazon Bedrock LLMs](/images/workshop/lab1_architecture_diagram.png)
+
 ### Những gì bạn sẽ học
 
 - Tạo khung dự án AgentCore mới bằng CLI
@@ -36,6 +38,8 @@ Làm theo hướng dẫn:
 - **Framework:** Chọn **Strands Agents**
 - **Runtime:** Python 3.14
 
+![Màn hình "Bắt đầu" của Kiro IDE với nút Mở dự án được đánh dấu](/images/workshop/lab1_open_project.png)
+
 Lệnh này tạo ra cấu trúc sau:
 
 ```
@@ -49,6 +53,8 @@ agentcore/
       pyproject.toml   # Phụ thuộc Python
 ```
 
+![Kiro IDE với dự án CustomerSupport đã được tạo khung, mở trong trình khám phá tệp](/images/workshop/lab1_project_opened.png)
+
 ### Bước 2: Cài đặt Phụ thuộc
 
 ```bash
@@ -59,7 +65,11 @@ cd ../..
 
 ### Bước 3: Định nghĩa Công cụ Cục bộ
 
-Mở `app/CustomerSupport/main.py` trong trình soạn thảo Kiro. Thay thế nội dung bằng:
+Mở `app/CustomerSupport/main.py` trong trình soạn thảo Kiro.
+
+![main.py được mở trong trình soạn thảo Kiro, hiển thị điểm vào tác nhân đã tạo khung](/images/workshop/lab1_main_py_location.png)
+
+Thay thế nội dung bằng:
 
 ```python
 from strands import Agent, tool
@@ -135,10 +145,16 @@ def get_streamable_http_mcp_client() -> MCPClient:
 agentcore dev
 ```
 
+![Kết quả terminal cho thấy dev server cục bộ đã khởi động và sẵn sàng nhận request](/images/workshop/lab1_dev_logs.png)
+
 Lệnh này khởi động giao diện TUI tương tác nơi bạn có thể trò chuyện với tác nhân của mình. Hãy thử hỏi:
 - "What's the return policy for electronics?"
 - "Tell me about the Smart Watch"
 - "Search the web for the latest AI news"
+
+![AgentCore agent inspector đã kết nối với tác nhân CustomerSupport cục bộ](/images/workshop/lab1_inspector.png)
+
+![AgentCore agent inspector hiển thị phản hồi trò chuyện và các trace span cho câu hỏi về chính sách đổi trả](/images/workshop/lab1_inspector_response.png)
 
 Nhấn **Esc** để thoát khỏi TUI.
 
@@ -150,12 +166,16 @@ agentcore deploy -y -v
 
 Lệnh này đóng gói mã nguồn, tải lên, cấp phát hạ tầng và triển khai. Lần triển khai đầu tiên mất ~2 phút.
 
+![Sơ đồ kiến trúc đã cập nhật cho thấy tác nhân giờ chạy trong AgentCore Runtime trên AWS Cloud](/images/workshop/lab1_updated_architecture_diagram.png)
+
 ### Bước 7: Kiểm thử Tác nhân Đã Triển khai
 
 ```bash
 SESSION_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
 agentcore invoke "What's the return policy for audio products?" --session-id $SESSION_ID --stream
 ```
+
+![Kết quả terminal khi CLI gọi tác nhân đã triển khai và stream phản hồi trở lại](/images/workshop/lab1_cli_invoke.png)
 
 ### Chúc mừng!
 

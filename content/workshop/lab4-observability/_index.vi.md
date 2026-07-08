@@ -14,6 +14,8 @@ pre: " <b> 5. </b> "
 
 Trong bài lab này, bạn sẽ khám phá các khả năng sản xuất đã được kích hoạt trong agent của bạn: tính liên tục của phiên làm việc, khả năng quan sát (traces, metrics, logs), quản lý runtime, và bảo mật dựa trên JWT.
 
+![Sơ đồ kiến trúc đầy đủ cho thấy AgentCore Identity, Observability và Cognito bảo mật và giám sát agent](/images/workshop/lab4_architecture_diagram.png)
+
 ### Bước 1: Xác minh Triển khai của Bạn
 
 ```bash

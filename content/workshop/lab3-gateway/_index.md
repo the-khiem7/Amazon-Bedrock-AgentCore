@@ -16,6 +16,8 @@ In this lab, you'll move from tools defined directly in your agent code to centr
 
 AgentCore Gateway is a managed MCP-compatible proxy that enables multiple agents to discover, authenticate, and invoke tools through a unified endpoint.
 
+![Architecture diagram showing the agent calling the check_warranty tool through AgentCore Gateway to an AWS Lambda function](/images/workshop/lab3_architecture_diagram.png)
+
 ### Why Use AgentCore Gateway?
 
 AgentCore Gateway lets you "MCPify" existing resources, turning them into tools that any agent can discover and use through the standard MCP protocol.

@@ -16,6 +16,8 @@ Picture this: A valued customer contacts your support team about an issue. Three
 
 Amazon Bedrock AgentCore Memory addresses this by providing a managed service that enables AI agents to maintain context over time.
 
+![Architecture diagram showing the agent retrieving session history and previous interactions from AgentCore Memory](/images/workshop/lab2_architecture_diagram.png)
+
 ### What You'll Build
 
 Your agent will evolve from a forgetful prototype to a customer-aware assistant that:
@@ -82,6 +84,8 @@ Add the `requestHeaderAllowlist` to `agentcore.json`:
 ```json
 "requestHeaderAllowlist": ["X-Amzn-Bedrock-AgentCore-Runtime-Custom-User-Id"]
 ```
+
+![agentcore.json showing the SharedMemory configuration with SEMANTIC and SUMMARIZATION strategies](/images/workshop/lab2_agentcore_memory_config.png)
 
 ### Step 4: Deploy
 
