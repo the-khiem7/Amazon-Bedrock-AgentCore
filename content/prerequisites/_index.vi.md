@@ -6,14 +6,17 @@ chapter: false
 pre: " <b> 0. </b> "
 ---
 
-Trước khi bắt đầu workshop này, bạn cần có tài khoản AWS và cài đặt AgentCore CLI.
+## Tổng quan
 
-## Lựa chọn
+Workshop này giả định rằng bạn đã có hiểu biết tốt về lĩnh vực AI tạo sinh và quen thuộc với các giải pháp như Amazon Bedrock, AWS Lambda, đồng thời có kinh nghiệm thực hành với Python.
 
-Chọn một trong các tùy chọn sau:
+Bạn có hai lựa chọn để chạy workshop này:
 
-### [Tham dự sự kiện AWS]({{< ref "prerequisites/at-aws-event" >}})
-Nếu bạn đang tham dự sự kiện do AWS tổ chức, hãy làm theo hướng dẫn này để sử dụng môi trường đã được cấu hình sẵn.
+- [Tham dự sự kiện AWS]({{< ref "prerequisites/at-aws-event" >}})
+- [Tự triển khai trong môi trường AWS của bạn]({{< ref "prerequisites/self-paced" >}})
 
-### [Tự triển khai]({{< ref "prerequisites/self-paced" >}})
-Nếu bạn tự chạy workshop này, hãy làm theo hướng dẫn này để thiết lập tài khoản AWS của bạn.
+Workshop bao gồm nhiều ví dụ về cách làm việc với AgentCore CLI.
+
+Workshop này tập trung vào trải nghiệm dòng lệnh do AgentCore CLI cung cấp, vì vậy bạn nên thiết lập Python đúng cách như hướng dẫn trong các bước tiếp theo và sử dụng IDE phát triển ưa thích của bạn. Chúng tôi gợi ý [Kiro](https://kiro.dev/), nhưng bất kỳ IDE hoặc terminal nào cũng hoạt động được.
+
+Bây giờ, hãy nhấp vào một trong các tùy chọn ở trên và bắt đầu thôi!
